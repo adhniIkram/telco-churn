@@ -1,0 +1,4 @@
+Model,Best hyperparameters,Default CV F1,Tuned CV F1,Tuned CV recall,Tuned CV ROC-AUC,Combinations,Search time (s)
+KNN,"{'metric': 'manhattan', 'n_neighbors': 71, 'weights': 'uniform', 'sampler': 'SMOTE'}",0.53,0.6126985548020991,0.8294314381270903,0.8314710421666007,48,30.22059425000043
+Logistic Regression,"{'C': 1, 'class_weight': 'balanced', 'penalty': 'l2'}",0.593,0.6299374516230329,0.8020066889632107,0.8460658739931306,24,10.601215331000276
+Random Forest,"{'n_estimators': 100, 'min_samples_leaf': 1, 'max_features': 0.3, 'max_depth': 6, 'class_weight': 'balanced'}",0.544,0.6347223532885197,0.7806020066889633,0.8474613245533487,20,37.22813649800082

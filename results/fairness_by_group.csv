@@ -1,0 +1,13 @@
+Model,Attribute,Group,Customers,Actual churn %,Flagged %,Recall,False positive rate,Precision
+KNN,gender,Female,687,28.093,44.978,0.808,0.31,0.505
+KNN,gender,Male,722,25.069,47.922,0.845,0.357,0.442
+KNN,SeniorCitizen,0,1187,23.252,41.702,0.786,0.305,0.438
+KNN,SeniorCitizen,1,222,44.144,72.072,0.939,0.548,0.575
+Logistic Regression,gender,Female,687,28.093,41.048,0.777,0.267,0.532
+Logistic Regression,gender,Male,722,25.069,41.136,0.79,0.285,0.481
+Logistic Regression,SeniorCitizen,0,1187,23.252,36.057,0.732,0.248,0.472
+Logistic Regression,SeniorCitizen,1,222,44.144,68.018,0.929,0.484,0.603
+Random Forest,gender,Female,687,28.093,37.991,0.756,0.233,0.559
+Random Forest,gender,Male,722,25.069,39.058,0.79,0.257,0.507
+Random Forest,SeniorCitizen,0,1187,23.252,33.867,0.736,0.218,0.505
+Random Forest,SeniorCitizen,1,222,44.144,63.514,0.878,0.444,0.61
