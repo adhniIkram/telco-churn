@@ -24,15 +24,21 @@ BINARY_NUM = ["SeniorCitizen"]
 NOMINAL = ["MultipleLines", "InternetService"] + ADDON_COLS + ["PaymentMethod"]
 
 
-def load_and_prepare(path=DATA_PATH):
-    """Load the raw CSV and apply the cleaning decisions from the EDA."""
-    df = pd.read_csv(path)
+def prepare_features(df):
+    """Row-wise cleaning and feature engineering, shared by training and prediction."""
+    df = df.copy()
     # 11 blank TotalCharges belong to tenure-0 customers who have not been billed yet -> 0
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce").fillna(0.0)
-    df = df.drop(columns="customerID")
-    df[TARGET] = (df[TARGET] == "Yes").astype(int)
     # Engineered feature: number of add-on services subscribed (row-wise, so no leakage)
     df["NumAddOnServices"] = (df[ADDON_COLS] == "Yes").sum(axis=1)
+    return df
+
+
+def load_and_prepare(path=DATA_PATH):
+    """Load the raw CSV and apply the cleaning decisions from the EDA."""
+    df = prepare_features(pd.read_csv(path))
+    df = df.drop(columns="customerID")
+    df[TARGET] = (df[TARGET] == "Yes").astype(int)
     return df
 
 
